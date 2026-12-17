@@ -10,7 +10,7 @@
 | **2019** | **Hackaday Prize Finalist** | While working as an optical scientist at [NTS Optel](https://www.nts-group.nl/), Rik built a working Beaglebone prototype at home, demonstrating [live raster exposure](https://youtu.be/SofTXG5s_MA) and winning a Hackaday Prize award. |
 | **2021–2023** | **FPGA & Planar PCB Motors** | Migrated core to cycle-accurate [Amaranth HDL](https://amaranth-lang.org/); proved a flat PCB stator can directly spin an ultra-thin 2 mm quartz polygon. |
 | **2025** | **Sub-60 µm Precision** | Deterministic photodiode debounce and computer vision calibration break the **sub-60 micron resolution** barrier on photo paper. |
-| **2026** | **CNC 3018 Desktop Integration** | Unified into the 4-layer [Firestarter](https://github.com/hstarmans/firestarter) board (sponsored by PCBWay) as a plug-and-play LDI drop-in for standard CNC 3018 frames. |
+| **2026** | **Desktop Integration, 4-Facet Lock &amp; Lane Stitching** | Unified into the 4-layer [Firestarter](https://github.com/hstarmans/firestarter) board (CNC 3018 drop-in); added a 24 MHz event-driven SVG slicer, 2.8 µm max closed-loop 4-facet camera registration, and automated 40-circle lane calibration (23.2 µm 2D RMS local uncertainty). |
 :::
 
 ## Origins at TNO (2013–2017)
@@ -19,7 +19,7 @@ The project started in 2013 when [TNO](https://tno.nl) researched alternative ap
 
 Once a laser is focused to a microscopic spot, it must be swept rapidly to expose a plane. The beam can be deflected by mirrors or prisms:
 
-* **Rotating prisms** exhibit significantly lower cross-scan error and enable simpler, flat-field optics without requiring expensive f-theta scan lenses (detailed in the [Hexastorm optical design repository](https://github.com/hexastorm/opticaldesign)).
+* **Rotating prisms** exhibit significantly lower cross-scan error and enable simpler, flat-field optics without requiring expensive f-theta scan lenses (detailed in the [Hexastorm optical design repository](https://github.com/hstarmans/opticaldesign)).
 * **Galvanometers and polygon mirrors** suffer from mechanical inertia, non-linear velocity profiles, or severe optical distortions.
 
 Around 2013, Erwin van Zwet suggested using a prism in an oscillating sweeping motion, similar to a galvo mirror. Dr. Jacobus Jamar improved on the concept by proposing a continuously rotating prism combined with multiple laser beams under an angle, resulting in TNO patent [US10114289B2](https://patents.google.com/patent/US10114289B2) (and [WO2015160252A1](https://patents.google.com/patent/WO2015160252A1)). This multi-beam concept was inspired by the earlier Kleo LDI system originally developed by [Carl Zeiss](https://www.zeiss.com) (patented under [US8314921B2](https://patents.google.com/patent/US8314921B2)), later acquired by [Manz](https://www.manz.com/) (whose engineering assets and facilities were acquired by [Tesla](https://www.tesla.com/) Automation in 2025).
@@ -62,7 +62,7 @@ Geometrically, at an ideal 45° tilt angle, the physical separation between adja
 
 Because standard packaged laser diodes (with collimators, anamorphic optics, and heat sinks) cannot physically fit that close together along a glass cylinder, systems like Kleo LDI were forced into **optical fiber bundling**. While technically functional, fiber coupling drastically inflated production costs, introduced optical insertion losses, and compounded assembly fragility.
 
-*(For the complete mathematical proof and trigonometric derivations, see the [foundational RepRap white paper](https://reprap.org/wiki/Open_hardware_fast_high_resolution_LASER#Polygon_tilt_angle) and the [Hexastorm opticaldesign analytical model](https://github.com/hexastorm/opticaldesign)).*
+*(For the complete mathematical proof and trigonometric derivations, see the [foundational RepRap white paper](https://reprap.org/wiki/Open_hardware_fast_high_resolution_LASER#Polygon_tilt_angle) and the [Hexastorm opticaldesign analytical model](https://github.com/hstarmans/opticaldesign)).*
 
 #### The Aero-Acoustic & Inertia Trap
 
@@ -139,8 +139,10 @@ Using an OV2311 global shutter camera, OpenCV algorithms characterized the sub-m
 * Read the technical breakdown: [Taming a prism Scanner with Computer Vision](https://hackaday.io/project/21933-prism-laser-scanner/log/245340-taming-a-prism-scanner-with-computer-vision).
 
 
-### Drop-In CNC 3018 Pro Architecture (2026)
+### Drop-In CNC 3018 Pro Architecture, 24 MHz Event Slicer &amp; Multi-Lane Stitching (2026)
 To eliminate custom mechanical builds, the electronics were unified into a single 4-layer PCB ([Firestarter](https://github.com/hstarmans/firestarter)), manufactured and sponsored by [PCBWay](https://www.pcbway.com/). The board replaces the stock controller of the common Vevor CNC 3018 Pro desktop machine, retaining its stock frame, cabling, and 24V power supply while adding silent TMC2209 drivers and camera alignment.
+
+Later in 2026, the legacy bitmap pipeline was replaced with a 24 MHz event-driven SVG vector slicer and self-describing `.pat` format with embedded previews and live lane-synced web progress. Closed-loop camera registration reduced max facet error from 148.2 µm to **2.8 µm (1.5 µm MAE)** across all 4 facets, while automated 40-circle flatbed calibration cut local 2D seam stitching error 4× (173.5 → **43.7 µm RMS**) and local non-linear positioning uncertainty across 5 lanes to **23.2 µm 2D RMS**—confirming full 4-facet 60 µm exposures across seamlessly stitched lanes.
 
 
 ### The Solo Deep-Tech Reality & AI Velocity
@@ -149,7 +151,7 @@ Developing a precision laser direct imaging engine is an immense undertaking for
 * **ECAD**: High-speed 4-layer PCB design, impedance matching, power trees, and noise mitigation.
 * **MCAD**: Precision 3D optomechanics and kinematic mounts modeled in FreeCAD.
 * **FPGA / HDL**: Cycle-accurate Amaranth HDL gateware, PLL clock domains, and microsecond pulse modulation.
-* **Scientific Python**: Non-sequential optical ray-tracing in [pyoptools](https://github.com/pyoptools/pyoptools), CAD verification in [opticaldesign](https://github.com/hexastorm/opticaldesign), and OpenCV metrology.
+* **Scientific Python**: Non-sequential optical ray-tracing in [pyoptools](https://github.com/pyoptools/pyoptools), CAD verification in [opticaldesign](https://github.com/hstarmans/opticaldesign), and OpenCV metrology.
 * **Laser Optics**: Gaussian beam collimation, Snell's law refraction, and neutral density filtering.
 * **Product Engineering**: Usability, G-code translation, and commercialization preparation.
 

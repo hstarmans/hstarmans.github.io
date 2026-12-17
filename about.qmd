@@ -33,7 +33,7 @@ Precision optomechanics are paired with widely available desktop frames—most n
 
 ::: {.feature-card}
 #### ⚡ Open & Reproducible Stack
-From optical ray-tracing in Python ([pyoptools](https://github.com/pyoptools/pyoptools) and [opticaldesign](https://github.com/hexastorm/opticaldesign)) to FPGA gateware in Amaranth HDL and 4-layer electronics ([Firestarter](https://github.com/hstarmans/firestarter)), the entire ecosystem is open source.
+From optical ray-tracing in Python ([pyoptools](https://github.com/pyoptools/pyoptools) and [opticaldesign](https://github.com/hstarmans/opticaldesign)) to FPGA gateware in Amaranth HDL and 4-layer electronics ([Firestarter](https://github.com/hstarmans/firestarter)), the entire ecosystem is open source.
 :::
 
 ::: {.feature-card}
@@ -56,7 +56,7 @@ Hexastorm is an independent open-hardware research initiative advancing at a del
 ### Open Research Alpha
 *Current Phase*
 
-Validating seam stitching, backlash compensation, automated calibration routines, and maker replication on the CNC 3018 platform. All CAD, HDL gateware, and simulation code remain open source.
+Full 4-facet optical correction and 5-parameter multi-lane seam stitching calibration are now demonstrated; next up is dry-film PCB validation on rigid FR-4 and maker replication on the CNC 3018 platform. All CAD, HDL gateware, firmware, and simulation code remain open source.
 :::
 
 ::: {.step-card}

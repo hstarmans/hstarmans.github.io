@@ -48,13 +48,15 @@ Hexastorm spans a complete end-to-end stack from optical physics to real-time si
 #### ⚡ Electronics & Gateware
 * **[Firestarter Driver PCB](https://github.com/hstarmans/firestarter)**  
   Unified 4-layer control electronics housing the ESP32-S3, Lattice iCE40 FPGA, and TMC2209 drivers. Sponsored by [PCBWay](https://www.pcbway.com/).
-* **[Hexastorm Gateware](https://github.com/hstarmans/hexastorm)**  
-  Amaranth HDL gateware and LUNA components providing deterministic microsecond laser pulse modulation up to 12 MHz.
+* **[Hexastorm Gateware &amp; Slicer](https://github.com/hstarmans/hexastorm)**  
+  Amaranth HDL gateware, 24 MHz event-driven vector slicer, and automated calibration tools providing deterministic laser pulse modulation.
+* **[ESP32-S3 Firmware &amp; Web UI](https://github.com/hstarmans/esp32_hexastorm)**  
+  MicroPython host controller with Wi-Fi `.pat` upload, embedded pattern previews, live lane-synced progress, and onboard camera alignment.
 :::
 
 ::: {.feature-card}
 #### 🔬 Optics & Simulation
-* **[Optical Design & Verification](https://github.com/hexastorm/opticaldesign)**  
+* **[Optical Design & Verification](https://github.com/hstarmans/opticaldesign)**  
   Python tools for optical simulation, Snell's law prism ray-tracing, analytical spot-size calculation, and automated FreeCAD verification.
 * **[PyOpTools](https://github.com/pyoptools/pyoptools)**  
   Open-source Python optical ray-tracing library utilized for non-sequential optical simulations and ray propagation analysis.
