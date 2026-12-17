@@ -37,12 +37,20 @@ blockquote {
     border-radius: 0 4px 4px 0;
 }
 
-code {
+code,
+p code:not(.sourceCode),
+li code:not(.sourceCode),
+td code:not(.sourceCode) {
     color: #e2e8f0;
     background-color: #1e293b;
-    padding: 0.2em 0.4em;
+    padding: 0.15em 0.4em;
     border-radius: 4px;
     font-size: 88%;
+}
+
+a code,
+a code:not(.sourceCode) {
+    color: #f1d165;
 }
 
 pre {

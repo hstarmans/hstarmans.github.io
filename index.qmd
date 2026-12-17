@@ -309,7 +309,7 @@ By replacing slow Cartesian gantries and delicate galvanometer mirrors with a ba
     <tr>
       <td><strong>Optical Spot Size (FWHM)</strong></td>
       <td>~25 – 40 µm</td>
-      <td>Circularized focal spot at target plane</td>
+      <td>Elliptical without cylindrical lenses; circular when paired with cylindrical lenses</td>
     </tr>
     <tr>
       <td><strong>Facet-to-Facet Registration</strong></td>
@@ -346,7 +346,7 @@ With both closed-loop 4-facet camera calibration and automated 5-parameter multi
 </a>
 
 ::: {.image-caption}
-**Multi-Facet + Multi-Lane Cross-Grid (4×, 2400 DPI):** Full 60–140 µm line/space grid with faint dashed lines marking physical lane seams (`S1–S6`), alongside a 2400 DPI macro zoom across the `Lane 2|3` seam. Resolves 60 µm features cleanly in both scan (X) and stage (Y) axes (6.5% X / 7.2% Y [Michelson contrast](https://en.wikipedia.org/wiki/Contrast_(vision)#Michelson_contrast) vs. ~15% full-scale contrast on blue cyanotype paper; 10.0% / 10.7% at 80 µm) with zero seam step and a **1.0025 (+0.25%)** X/Y aspect ratio across a 20 × 20 mm grid. *(Click image for full resolution.)*
+**Multi-Facet + Multi-Lane Cross-Grid (4×, 2400 DPI):** Full 60–140 µm line/space grid with faint dashed lines marking physical lane seams (S1–S6), alongside a 2400 DPI macro zoom across the Lane 2|3 seam. Resolves 60 µm features cleanly in both scan (X) and stage (Y) axes (6.5% X / 7.2% Y [Michelson contrast](https://en.wikipedia.org/wiki/Contrast_(vision)#Michelson_contrast) vs. ~15% full-scale contrast on blue cyanotype paper; 10.0% / 10.7% at 80 µm) with zero seam step and a **1.0025 (+0.25%)** X/Y aspect ratio across a 20 × 20 mm grid. *(Click image for full resolution.)*
 :::
 :::
 
@@ -367,17 +367,17 @@ With both closed-loop 4-facet camera calibration and automated 5-parameter multi
 
 ::: {.feature-card}
 #### Closed-Loop 4-Facet Camera Calibration
-An onboard ESP32-S3 lensless camera and deterministic [`photodiode_debounce.py`](https://github.com/hstarmans/hexastorm/blob/master/src/hexastorm/blocks/photodiode_debounce.py) gateware reduce max facet-to-facet registration error from 148.2 µm down to **2.8 µm (1.5 µm MAE)** and keep all 4 facets locked across every scan lane.
+An onboard ESP32-S3 lensless camera and deterministic [photodiode_debounce.py](https://github.com/hstarmans/hexastorm/blob/master/src/hexastorm/blocks/photodiode_debounce.py) gateware reduce max facet-to-facet registration error from 148.2 µm down to **2.8 µm (1.5 µm MAE)** and keep all 4 facets locked across every scan lane.
 :::
 
 ::: {.feature-card}
 #### Automated 5-Parameter Multi-Lane Stitching
-Our 40-circle calibration solver (`cal_lanes`) extracts scan scale, step scale, seam offset, bidirectional Y offset, and tilt from a single 2400 DPI scan—cutting local 2D seam error 4× (173.5 → **43.7 µm RMS**) and local grid uncertainty to **23.2 µm 2D RMS**.
+Our 40-circle calibration solver (cal_lanes) extracts scan scale, step scale, seam offset, bidirectional Y offset, and tilt from a single 2400 DPI scan—cutting local 2D seam error 4× (173.5 → **43.7 µm RMS**) and local grid uncertainty to **23.2 µm 2D RMS**.
 :::
 
 ::: {.feature-card}
 #### 24 MHz Event-Driven Slicer & Live Web UI
-Direct SVG-to-24 MHz clock-tick streaming (with 8-bit sigma-delta PDM grayscale support) replaces fixed-width bitmaps with compact self-describing `.pat` files carrying calibration metadata, thumbnails, and a live progress overlay in [esp32_hexastorm](https://github.com/hstarmans/esp32_hexastorm).
+Direct SVG-to-24 MHz clock-tick streaming (with 8-bit sigma-delta PDM grayscale support) replaces fixed-width bitmaps with compact self-describing .pat files carrying calibration metadata, thumbnails, and a live progress overlay in [esp32_hexastorm](https://github.com/hstarmans/esp32_hexastorm).
 :::
 
 ::: {.feature-card}
