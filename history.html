@@ -175,7 +175,7 @@ window.Quarto = {
   <li><a href="#the-carl-bugeja-pcb-motor-experiment-2023" id="toc-the-carl-bugeja-pcb-motor-experiment-2023" class="nav-link" data-scroll-target="#the-carl-bugeja-pcb-motor-experiment-2023">The Carl Bugeja PCB Motor Experiment (2023)</a></li>
   <li><a href="#the-turning-point-photodiode-debounce-in-gateware" id="toc-the-turning-point-photodiode-debounce-in-gateware" class="nav-link" data-scroll-target="#the-turning-point-photodiode-debounce-in-gateware">The Turning Point: Photodiode Debounce in Gateware</a></li>
   <li><a href="#taming-facet-aberrations-with-computer-vision-2025" id="toc-taming-facet-aberrations-with-computer-vision-2025" class="nav-link" data-scroll-target="#taming-facet-aberrations-with-computer-vision-2025">Taming Facet Aberrations with Computer Vision (2025)</a></li>
-  <li><a href="#drop-in-cnc-3018-pro-architecture-2026" id="toc-drop-in-cnc-3018-pro-architecture-2026" class="nav-link" data-scroll-target="#drop-in-cnc-3018-pro-architecture-2026">Drop-In CNC 3018 Pro Architecture (2026)</a></li>
+  <li><a href="#drop-in-cnc-3018-pro-architecture-24-mhz-event-slicer-multi-lane-stitching-2026" id="toc-drop-in-cnc-3018-pro-architecture-24-mhz-event-slicer-multi-lane-stitching-2026" class="nav-link" data-scroll-target="#drop-in-cnc-3018-pro-architecture-24-mhz-event-slicer-multi-lane-stitching-2026">Drop-In CNC 3018 Pro Architecture, 24 MHz Event Slicer &amp; Multi-Lane Stitching (2026)</a></li>
   <li><a href="#the-solo-deep-tech-reality-ai-velocity" id="toc-the-solo-deep-tech-reality-ai-velocity" class="nav-link" data-scroll-target="#the-solo-deep-tech-reality-ai-velocity">The Solo Deep-Tech Reality &amp; AI Velocity</a></li>
   </ul></li>
   <li><a href="#parallel-path-amsystems-atum-systems" id="toc-parallel-path-amsystems-atum-systems" class="nav-link" data-scroll-target="#parallel-path-amsystems-atum-systems">Parallel Path: AMSystems &amp; Atum Systems</a></li>
@@ -237,8 +237,8 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>2026</strong></td>
-<td style="text-align: left;"><strong>CNC 3018 Desktop Integration</strong></td>
-<td style="text-align: left;">Unified into the 4-layer <a href="https://github.com/hstarmans/firestarter">Firestarter</a> board (sponsored by PCBWay) as a plug-and-play LDI drop-in for standard CNC 3018 frames.</td>
+<td style="text-align: left;"><strong>Desktop Integration, 4-Facet Lock &amp; Lane Stitching</strong></td>
+<td style="text-align: left;">Unified into the 4-layer <a href="https://github.com/hstarmans/firestarter">Firestarter</a> board (CNC 3018 drop-in); added a 24 MHz event-driven SVG slicer, 2.8 µm max closed-loop 4-facet camera registration, and automated 40-circle lane calibration (23.2 µm 2D RMS local uncertainty).</td>
 </tr>
 </tbody>
 </table>
@@ -249,7 +249,7 @@ window.Quarto = {
 <p>The project started in 2013 when <a href="https://tno.nl">TNO</a> researched alternative approaches for printed circuit board lithography. TNO is the prominent national research institute in the Netherlands, located in the heart of the Dutch high-tech ecosystem centered around <a href="https://asml.com">ASML</a>.</p>
 <p>Once a laser is focused to a microscopic spot, it must be swept rapidly to expose a plane. The beam can be deflected by mirrors or prisms:</p>
 <ul>
-<li><strong>Rotating prisms</strong> exhibit significantly lower cross-scan error and enable simpler, flat-field optics without requiring expensive f-theta scan lenses (detailed in the <a href="https://github.com/hexastorm/opticaldesign">Hexastorm optical design repository</a>).</li>
+<li><strong>Rotating prisms</strong> exhibit significantly lower cross-scan error and enable simpler, flat-field optics without requiring expensive f-theta scan lenses (detailed in the <a href="https://github.com/hstarmans/opticaldesign">Hexastorm optical design repository</a>).</li>
 <li><strong>Galvanometers and polygon mirrors</strong> suffer from mechanical inertia, non-linear velocity profiles, or severe optical distortions.</li>
 </ul>
 <p>Around 2013, Erwin van Zwet suggested using a prism in an oscillating sweeping motion, similar to a galvo mirror. Dr.&nbsp;Jacobus Jamar improved on the concept by proposing a continuously rotating prism combined with multiple laser beams under an angle, resulting in TNO patent <a href="https://patents.google.com/patent/US10114289B2">US10114289B2</a> (and <a href="https://patents.google.com/patent/WO2015160252A1">WO2015160252A1</a>). This multi-beam concept was inspired by the earlier Kleo LDI system originally developed by <a href="https://www.zeiss.com">Carl Zeiss</a> (patented under <a href="https://patents.google.com/patent/US8314921B2">US8314921B2</a>), later acquired by <a href="https://www.manz.com/">Manz</a> (whose engineering assets and facilities were acquired by <a href="https://www.tesla.com/">Tesla</a> Automation in 2025).</p>
@@ -313,7 +313,7 @@ Deep Dive: The Physics of Multi-Beam Prisms (Tilt Dilemma, Fiber Bundling &amp; 
 <p>To stitch adjacent scan lines seamlessly on a moving substrate, the laser diode spacing must match the effective scan length minus the overlap. In multi-beam systems like TNO’s prototypes, typical scan line lengths were around <strong>8 mm</strong> with an intentional lane overlap of approximately <strong>2 mm</strong>.</p>
 <p>Geometrically, at an ideal 45° tilt angle, the physical separation between adjacent laser diodes cannot exceed the scan line length (<span class="math inline">\(S_{\text{laser}} \le S_{\text{scan}}\)</span>). In commercial systems like the Manz Speedlight 2D (implementing the Zeiss/Kleo multi-beam patent <a href="https://patents.google.com/patent/US8314921B2">US8314921B2</a>), peripheral lens distortions and telecentric exit constraints forced the tilt angle <strong>below 45°</strong> (<span class="math inline">\(\alpha &lt; 45^\circ\)</span>), requiring laser diodes to be packed even closer together than the scan line length.</p>
 <p>Because standard packaged laser diodes (with collimators, anamorphic optics, and heat sinks) cannot physically fit that close together along a glass cylinder, systems like Kleo LDI were forced into <strong>optical fiber bundling</strong>. While technically functional, fiber coupling drastically inflated production costs, introduced optical insertion losses, and compounded assembly fragility.</p>
-<p><em>(For the complete mathematical proof and trigonometric derivations, see the <a href="https://reprap.org/wiki/Open_hardware_fast_high_resolution_LASER#Polygon_tilt_angle">foundational RepRap white paper</a> and the <a href="https://github.com/hexastorm/opticaldesign">Hexastorm opticaldesign analytical model</a>).</em></p>
+<p><em>(For the complete mathematical proof and trigonometric derivations, see the <a href="https://reprap.org/wiki/Open_hardware_fast_high_resolution_LASER#Polygon_tilt_angle">foundational RepRap white paper</a> and the <a href="https://github.com/hstarmans/opticaldesign">Hexastorm opticaldesign analytical model</a>).</em></p>
 </section>
 <section id="the-aero-acoustic-inertia-trap" class="level4">
 <h4 class="anchored" data-anchor-id="the-aero-acoustic-inertia-trap">The Aero-Acoustic &amp; Inertia Trap</h4>
@@ -385,9 +385,10 @@ When wide substrates or high industrial throughput are needed, high throughput i
 <li>Read the technical breakdown: <a href="https://hackaday.io/project/21933-prism-laser-scanner/log/245340-taming-a-prism-scanner-with-computer-vision">Taming a prism Scanner with Computer Vision</a>.</li>
 </ul>
 </section>
-<section id="drop-in-cnc-3018-pro-architecture-2026" class="level3">
-<h3 class="anchored" data-anchor-id="drop-in-cnc-3018-pro-architecture-2026">Drop-In CNC 3018 Pro Architecture (2026)</h3>
+<section id="drop-in-cnc-3018-pro-architecture-24-mhz-event-slicer-multi-lane-stitching-2026" class="level3">
+<h3 class="anchored" data-anchor-id="drop-in-cnc-3018-pro-architecture-24-mhz-event-slicer-multi-lane-stitching-2026">Drop-In CNC 3018 Pro Architecture, 24 MHz Event Slicer &amp; Multi-Lane Stitching (2026)</h3>
 <p>To eliminate custom mechanical builds, the electronics were unified into a single 4-layer PCB (<a href="https://github.com/hstarmans/firestarter">Firestarter</a>), manufactured and sponsored by <a href="https://www.pcbway.com/">PCBWay</a>. The board replaces the stock controller of the common Vevor CNC 3018 Pro desktop machine, retaining its stock frame, cabling, and 24V power supply while adding silent TMC2209 drivers and camera alignment.</p>
+<p>Later in 2026, the legacy bitmap pipeline was replaced with a 24 MHz event-driven SVG vector slicer and self-describing <code>.pat</code> format with embedded previews and live lane-synced web progress. Closed-loop camera registration reduced max facet error from 148.2 µm to <strong>2.8 µm (1.5 µm MAE)</strong> across all 4 facets, while automated 40-circle flatbed calibration cut local 2D seam stitching error 4× (173.5 → <strong>43.7 µm RMS</strong>) and local non-linear positioning uncertainty across 5 lanes to <strong>23.2 µm 2D RMS</strong>—confirming full 4-facet 60 µm exposures across seamlessly stitched lanes.</p>
 </section>
 <section id="the-solo-deep-tech-reality-ai-velocity" class="level3">
 <h3 class="anchored" data-anchor-id="the-solo-deep-tech-reality-ai-velocity">The Solo Deep-Tech Reality &amp; AI Velocity</h3>
@@ -396,7 +397,7 @@ When wide substrates or high industrial throughput are needed, high throughput i
 <li><strong>ECAD</strong>: High-speed 4-layer PCB design, impedance matching, power trees, and noise mitigation.</li>
 <li><strong>MCAD</strong>: Precision 3D optomechanics and kinematic mounts modeled in FreeCAD.</li>
 <li><strong>FPGA / HDL</strong>: Cycle-accurate Amaranth HDL gateware, PLL clock domains, and microsecond pulse modulation.</li>
-<li><strong>Scientific Python</strong>: Non-sequential optical ray-tracing in <a href="https://github.com/pyoptools/pyoptools">pyoptools</a>, CAD verification in <a href="https://github.com/hexastorm/opticaldesign">opticaldesign</a>, and OpenCV metrology.</li>
+<li><strong>Scientific Python</strong>: Non-sequential optical ray-tracing in <a href="https://github.com/pyoptools/pyoptools">pyoptools</a>, CAD verification in <a href="https://github.com/hstarmans/opticaldesign">opticaldesign</a>, and OpenCV metrology.</li>
 <li><strong>Laser Optics</strong>: Gaussian beam collimation, Snell’s law refraction, and neutral density filtering.</li>
 <li><strong>Product Engineering</strong>: Usability, G-code translation, and commercialization preparation.</li>
 </ul>
